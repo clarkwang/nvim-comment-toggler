@@ -12,6 +12,10 @@ local g = {
     },
 }
 
+local function bool(v)
+    return v ~= 0 and v ~= '' and not not v
+end
+
 local function ft_c_str()
     local ft = vim.bo.filetype
 
@@ -19,7 +23,7 @@ local function ft_c_str()
         return g.filetypes[ft].marker
     end
 
-    if not vim.bo.commentstring then
+    if not bool(vim.bo.commentstring) then
         return
     end
 
@@ -34,7 +38,7 @@ end
 
 local function ft_params()
     local c_str = ft_c_str()
-    if not c_str or #c_str == 0 then
+    if not bool(c_str) then
         return
     end
 
@@ -43,7 +47,7 @@ end
 
 local function toggle_line()
     local c_str, c_len, c_spaces = ft_params()
-    if not c_str then
+    if not bool(c_str) then
         return
     end
 
@@ -99,6 +103,8 @@ end
 local function setup(conf)
     local ft, spec
     local lua_cmd
+
+    conf = conf or {}
 
     --
     -- global opts first

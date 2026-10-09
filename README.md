@@ -72,7 +72,7 @@ require'comment-toggler'.setup{
         python = {},
         sh = {},
         tmux = {},
-        vim = { key = '"' }
+        vim = { key = '"' },
         yaml = {},
     },
 }
