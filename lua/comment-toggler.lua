@@ -122,9 +122,13 @@ local function setup(conf)
     --
     -- ft specific
     --
+    for ft, spec in pairs(conf.filetypes or {}) do
+        g.filetypes[ft] = spec
+    end
+
     local vimcmd = 'augroup comment-toggler--NR3tvB\n'
     vimcmd = vimcmd .. 'autocmd!\n'
-    for ft, spec in pairs(conf.filetypes or {}) do
+    for ft, spec in pairs(g.filetypes) do
         g.filetypes[ft] = spec
 
         lua_cmd = string.format("vim.keymap.set('n', '%s', require'comment-toggler'.toggle, { buffer = 0, noremap = true, silent = true })",
