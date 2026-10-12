@@ -122,21 +122,19 @@ local function setup(conf)
     --
     -- ft specific
     --
+    local augroup = vim.api.nvim_create_augroup('comment-toggler--NR3tvB', { clear = false })
     for ft, spec in pairs(conf.filetypes or {}) do
         g.filetypes[ft] = spec
-    end
 
-    local vimcmd = 'augroup comment-toggler--NR3tvB\n'
-    vimcmd = vimcmd .. 'autocmd!\n'
-    for ft, spec in pairs(g.filetypes) do
-        g.filetypes[ft] = spec
-
-        lua_cmd = string.format("vim.keymap.set('n', '%s', require'comment-toggler'.toggle, { buffer = 0, noremap = true, silent = true })",
-                                spec.key or g.default_key)
-        vimcmd = vimcmd .. string.format('autocmd FileType %s lua %s\n', ft, lua_cmd)
+        local key = spec.key or g.default_key
+        vim.api.nvim_create_autocmd('FileType', {
+            group = augroup,
+            pattern = ft,
+            callback = function()
+                vim.keymap.set('n', key, toggle_lines, { buffer = 0, noremap = true, silent = true })
+            end,
+        })
     end
-    vimcmd = vimcmd .. 'augroup END'
-    vim.cmd(vimcmd)
 end
 
 return {
